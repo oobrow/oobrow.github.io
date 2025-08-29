@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oobrow</title>
+    <link rel="icon" type="image/png" href="img.png">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #000, #0a0a0a, #111111, #000);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        #oobrow {
+            max-width: 60%;
+            max-height: 60%;
+            transition: transform 0.5s ease;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <img id="oobrow" src="img.png" alt="Spinning Image">
+    
+    <script>
+        const image = document.getElementById('oobrow');
+        let rotationAngle = 0;
+        
+        document.body.addEventListener('click', function() {
+            rotationAngle += 360;
+            image.style.transform = `rotate(${rotationAngle}deg)`;
+        });
+    </script>
+</body>
+</html>
